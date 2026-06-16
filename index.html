@@ -4,31 +4,40 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Rana Usman — App Developer</title>
+<meta name="description" content="Rana Usman is a Dubai-based Flutter app developer building polished mobile apps, ecommerce platforms, and API-driven software for UAE and Pakistan businesses." />
+<meta name="theme-color" content="#10110F" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #0E1326;
-    --bg-elev: #161D38;
-    --bg-elev2: #1D2748;
+    --bg: #10110F;
+    --bg-elev: #171B18;
+    --bg-elev2: #23291F;
     --ink: #F6F3ED;
-    --ink-dim: #AEB4CE;
-    --ink-faint: #6E7592;
+    --ink-dim: #C2C2B7;
+    --ink-faint: #7F8579;
     --accent: #FF6B4A;
     --accent-dim: rgba(255,107,74,0.14);
     --mint: #9FE8C7;
+    --gold: #E6B85D;
     --line: rgba(246,243,237,0.10);
     --line-strong: rgba(246,243,237,0.18);
-    --radius: 18px;
+    --radius: 14px;
   }
 
   *{margin:0; padding:0; box-sizing:border-box;}
 
-  html{scroll-behavior:smooth;}
+  html{
+    scroll-behavior:smooth;
+    scroll-padding-top:96px;
+  }
 
   body{
-    background: var(--bg);
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255,107,74,0.12), transparent 28%),
+      radial-gradient(circle at 88% 12%, rgba(159,232,199,0.08), transparent 25%),
+      var(--bg);
     color: var(--ink);
     font-family:'Inter', sans-serif;
     line-height:1.6;
@@ -39,24 +48,49 @@
   h1,h2,h3,h4{
     font-family:'Space Grotesk', sans-serif;
     font-weight:600;
-    letter-spacing:-0.01em;
+    letter-spacing:0;
     color: var(--ink);
   }
 
   .mono{
     font-family:'JetBrains Mono', monospace;
     font-size:0.78rem;
-    letter-spacing:0.06em;
+    letter-spacing:0;
     text-transform:uppercase;
   }
 
   a{color:inherit; text-decoration:none;}
+  a:focus-visible,
+  button:focus-visible{
+    outline:2px solid var(--mint);
+    outline-offset:4px;
+    border-radius:8px;
+  }
+  ::selection{
+    background: var(--accent);
+    color:#140D09;
+  }
 
   .wrap{
     max-width:1100px;
     margin:0 auto;
     padding:0 32px;
   }
+
+  .skip-link{
+    position:absolute;
+    top:14px;
+    left:14px;
+    z-index:100;
+    transform:translateY(-140%);
+    background:var(--ink);
+    color:var(--bg);
+    padding:10px 14px;
+    border-radius:8px;
+    font-weight:700;
+    transition:transform 0.2s ease;
+  }
+  .skip-link:focus{transform:translateY(0);}
 
   /* background grid texture */
   .bg-grid{
@@ -76,8 +110,13 @@
     top:0;
     z-index:50;
     backdrop-filter: blur(14px);
-    background: rgba(14,19,38,0.7);
+    background: rgba(16,17,15,0.72);
     border-bottom:1px solid var(--line);
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+  }
+  nav.scrolled{
+    background: rgba(16,17,15,0.9);
+    box-shadow:0 18px 40px rgba(0,0,0,0.22);
   }
   nav .wrap{
     display:flex;
@@ -110,7 +149,26 @@
     transition:color 0.2s;
     position:relative;
   }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:-10px;
+    height:2px;
+    background:var(--accent);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform 0.2s ease;
+  }
   .nav-links a:hover{color:var(--ink);}
+  .nav-links a.active{
+    color:var(--ink);
+  }
+  .nav-links a.active::after,
+  .nav-links a:hover::after{
+    transform:scaleX(1);
+  }
   .nav-cta{
     border:1px solid var(--line-strong);
     padding:10px 20px;
@@ -130,6 +188,10 @@
   .hero{
     padding:110px 0 60px;
     position:relative;
+  }
+  .hero-copy{
+    position:relative;
+    z-index:2;
   }
   .hero-grid{
     display:grid;
@@ -151,7 +213,7 @@
     background: var(--accent);
   }
   .hero h1{
-    font-size:clamp(2.6rem, 6vw, 4.4rem);
+    font-size:4.4rem;
     line-height:1.05;
     margin-bottom:24px;
   }
@@ -161,14 +223,50 @@
   .hero p.lead{
     font-size:1.08rem;
     color: var(--ink-dim);
-    max-width:480px;
-    margin-bottom:36px;
+    max-width:540px;
+    margin-bottom:28px;
+  }
+  .availability{
+    width:max-content;
+    max-width:100%;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    color:var(--ink-dim);
+    border:1px solid var(--line);
+    background:rgba(246,243,237,0.035);
+    padding:8px 12px;
+    border-radius:999px;
+    margin-bottom:18px;
+    font-size:0.86rem;
+  }
+  .availability i{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--mint);
+    box-shadow:0 0 0 5px rgba(159,232,199,0.10);
+    flex:0 0 auto;
   }
   .hero-actions{
     display:flex;
     gap:16px;
     flex-wrap:wrap;
-    margin-bottom:48px;
+    margin-bottom:24px;
+  }
+  .hero-badges{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:44px;
+  }
+  .hero-badges span{
+    color:var(--ink-dim);
+    border:1px solid var(--line);
+    background:rgba(246,243,237,0.03);
+    border-radius:8px;
+    padding:7px 10px;
+    font-size:0.84rem;
   }
   .btn{
     padding:15px 28px;
@@ -234,6 +332,7 @@
     border:1px solid var(--line-strong);
     padding:14px;
     box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+    transition: transform 0.35s ease, opacity 0.35s ease;
   }
   .phone-screen{
     width:100%;
@@ -252,6 +351,13 @@
   .phone.front{
     transform: rotate(7deg) translate(60px, -10px);
     z-index:2;
+  }
+  .phone-stack:hover .phone.back{
+    transform: rotate(-11deg) translate(-98px, 4px);
+    opacity:0.72;
+  }
+  .phone-stack:hover .phone.front{
+    transform: rotate(4deg) translate(64px, -16px);
   }
   .ph-bar{
     height:46px;
@@ -305,6 +411,7 @@
 
   @media (max-width:900px){
     .hero-grid{grid-template-columns:1fr; gap:50px;}
+    .hero h1{font-size:3.5rem;}
     .phone-stack{height:380px;}
     .phone{width:170px; height:340px;}
     .phone.back{transform: rotate(-9deg) translate(-50px, 10px);}
