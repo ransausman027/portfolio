@@ -519,6 +519,14 @@
     color: var(--accent);
     border-color: var(--accent);
   }
+  .project-link-static{
+    cursor:default;
+    color: var(--ink-dim);
+  }
+  .project-link-static:hover{
+    color: var(--ink-dim);
+    border-color: var(--line-strong);
+  }
 
   @media (max-width:850px){
     .project{grid-template-columns:1fr; gap:28px;}
@@ -582,6 +590,16 @@
   }
   .photo-top img{ object-position: center 25%; }
   .photo-bottom img{ object-position: center 30%; }
+  .project-visual.has-case-study{
+    padding:0;
+    background:#151613;
+  }
+  .project-visual.has-case-study img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
   .mock-panda{background:#F4FBF6; padding:24px;}
   .mock-panda .top{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
   .mock-panda .top .dot{width:36px;height:36px;border-radius:10px;background:#1FAE63; display:flex; align-items:center; justify-content:center;}
@@ -846,8 +864,8 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="mono">Selected work</span>
-      <h2>Apps in the wild.</h2>
-      <p>A few of the products I've designed, built, and shipped to the App Store and Google Play.</p>
+      <h2>Products and brand systems in the wild.</h2>
+      <p>A few apps, websites, and brand experiences I've designed, built, and helped launch across consumer services, e-commerce, and social campaigns.</p>
     </div>
 
     <div class="project reveal">
@@ -892,7 +910,82 @@
 
     <div class="project reveal">
       <div>
-        <span class="project-num">03 / 3J Solutions</span>
+        <span class="project-num">03 / Pezzo Di Lusso</span>
+        <h3>Consumer brand content for luxury accessories</h3>
+        <p>Created a polished brand presentation and visual content direction for Pezzo Di Lusso, shaping product imagery and social media assets around a refined consumer-brand identity.</p>
+        <div class="project-tags">
+          <span>Brand identity</span><span>Content creation</span><span>Social media</span><span>Consumer brand</span>
+        </div>
+        <span class="project-link project-link-static">Brand presentation · Mythrifa</span>
+      </div>
+      <div class="project-visual has-case-study">
+        <img src="assets/projects/pezzo-di-lusso.jpg" alt="Pezzo Di Lusso luxury accessories brand presentation">
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div>
+        <span class="project-num">04 / Rush</span>
+        <h3>E-commerce website and brand identity for apparel</h3>
+        <p>Designed the digital storefront experience for Rush, a sports apparel brand, combining custom clothing visuals, brand identity work, e-commerce website development, and UI/UX direction.</p>
+        <div class="project-tags">
+          <span>E-commerce</span><span>Website development</span><span>UI/UX design</span><span>Apparel brand</span>
+        </div>
+        <span class="project-link project-link-static">E-commerce website · Mythrifa</span>
+      </div>
+      <div class="project-visual has-case-study">
+        <img src="assets/projects/rush-ecommerce.jpg" alt="Rush apparel e-commerce website shown across mobile and tablet layouts">
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div>
+        <span class="project-num">05 / Dubai Police</span>
+        <h3>Campaign visuals for a government institution</h3>
+        <p>Worked on a public-facing visual campaign for Dubai Police, translating the safety message "Your Safety is Our Concern" into social media and content presentation assets.</p>
+        <div class="project-tags">
+          <span>Campaign design</span><span>Government</span><span>Social media</span><span>Content creation</span>
+        </div>
+        <span class="project-link project-link-static">Brand presentation · Mythrifa</span>
+      </div>
+      <div class="project-visual has-case-study">
+        <img src="assets/projects/dubai-police.jpg" alt="Dubai Police safety campaign visual presentation">
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div>
+        <span class="project-num">06 / Cleaning Services</span>
+        <h3>Social content system for a service brand</h3>
+        <p>Developed a brand presentation for a cleaning-services client, using market research across the UAE and Middle East to guide social media management and content creation.</p>
+        <div class="project-tags">
+          <span>Service brand</span><span>Social media</span><span>Content creation</span><span>Market research</span>
+        </div>
+        <span class="project-link project-link-static">Brand presentation · Mythrifa</span>
+      </div>
+      <div class="project-visual has-case-study">
+        <img src="assets/projects/cleaning-services.jpg" alt="Cleaning services social media and content creation brand presentation">
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div>
+        <span class="project-num">07 / Tac</span>
+        <h3>Collaboration app for celebrities, influencers, and brands</h3>
+        <p>Produced UX/UI groundwork for Tac, a collaboration platform where influencers and brands can discover each other, connect, and coordinate campaigns through a mobile-first experience.</p>
+        <div class="project-tags">
+          <span>App & web</span><span>UI/UX design</span><span>Influencer platform</span><span>Collaboration flow</span>
+        </div>
+        <span class="project-link project-link-static">App concept · Mythrifa</span>
+      </div>
+      <div class="project-visual has-case-study">
+        <img src="assets/projects/tac-app.jpg" alt="Tac influencer and brand collaboration app interface concepts">
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div>
+        <span class="project-num">08 / 3J Solutions</span>
         <h3>Customer and provider apps for home services</h3>
         <p>Designed and built the full mobile platform for 3J Solutions, a home services and facility management company — a customer-facing app for booking cleaning, AC repair, plumbing, salon, and more, plus a separate provider app for managing jobs and earnings. Both shipped to iOS and Android.</p>
         <div class="project-tags">
@@ -912,7 +1005,7 @@
 
     <div class="project reveal">
       <div>
-        <span class="project-num">04 / Ecommerce store</span>
+        <span class="project-num">09 / Ecommerce store</span>
         <h3>Full-stack clothing store for a local client</h3>
         <p>Built a complete e-commerce store in Flutter for a local clothing brand — including catalog browsing, payment gateway integration, and shipping modules, taking the product from concept to a fully operational store.</p>
         <div class="project-tags">
